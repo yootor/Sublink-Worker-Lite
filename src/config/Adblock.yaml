@@ -65,25 +65,15 @@ proxy-groups:
     include-all: true
     filter: "(?i)(.*)"
     proxies: 
-      - "🎊 🇭🇰 HongKong"
       - "🌎 🇺🇸 USA"
       - "DIRECT"
 
-  - name: 🤖 AI
+    - name: 🤖 GG
     type: select
     include-all: true
-    filter: "(?i)(Singapore|新加坡|SG|狮|🇸🇬|美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"
+    filter: "(?i)(美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"
     proxies: 
       - "🚀 Select"
-      - "🌎 🇺🇸 USA"
-
-  - name: ♊ Google
-    type: select
-    include-all: true
-    filter: "(?i)(Singapore|新加坡|SG|狮|🇸🇬|美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW|香港|HK|🇭🇰|Hong Kong|HongKong)"
-    proxies: 
-      - "🚀 Select"
-      - "🎊 🇭🇰 HongKong"
       - "🌎 🇺🇸 USA"
 
   - name: 📺 Media
@@ -92,25 +82,13 @@ proxy-groups:
     filter: "(?i)(.*)"
     proxies: 
       - "🚀 Select"
-      - "🎊 🇭🇰 HongKong"
       - "🌎 🇺🇸 USA"
-
-  - name: ✨ Microsoft
-    type: select
-    include-all: true
-    filter: "(?i)(Singapore|新加坡|SG|狮|🇸🇬|美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW|香港|HK|🇭🇰|Hong Kong|HongKong)"
-    proxies: 
-      - "🚀 Select"
-      - "🎊 🇭🇰 HongKong"
-      - "🌎 🇺🇸 USA"
-      - "DIRECT"
 
   - name: 🍎 Apple
     type: select
     proxies: 
       - "DIRECT"
       - "🚀 Select"
-      - "🎊 🇭🇰 HongKong"
       - "🌎 🇺🇸 USA"
 
   - name: 🎯 Direct
@@ -131,26 +109,8 @@ proxy-groups:
     proxies: 
       - "🚀 Select"
       - "DIRECT"
-      - "🎊 🇭🇰 HongKong"
-      - "🌎 🇺🇸 USA"
 
   # --- 地区测速组 (原生正则过滤) ---
-  - name: 🎊 🇭🇰 HongKong
-    type: url-test
-    include-all: true
-    filter: "(?i)(港|HK|Hong Kong|HongKong)"
-    url: "https://cp.cloudflare.com/generate_204"
-    interval: 500
-    tolerance: 50
-
-#  - name: ☘️ 🇸🇬 Singapore
-#    type: url-test
-#    include-all: true
-#    filter: "(?i)(新加坡|SG|狮|🇸🇬|Singapore)"
-#    url: "https://cp.cloudflare.com/generate_204"
-#    interval: 500
-#    tolerance: 50
-
   - name: 🌎 🇺🇸 USA
     type: url-test
     include-all: true
@@ -210,12 +170,6 @@ rule-providers:
     format: mrs
     url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Mrs/ProxyGFW.mrs"
     interval: 604800
-  ProxyDNS:
-    type: http
-    behavior: classical
-    format: text
-    url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Rules/ProxyDNS.list"
-    interval: 604800
   Apple:
     type: http
     behavior: classical
@@ -233,12 +187,11 @@ rules:
   - RULE-SET,MyCN,🎯 Direct
   - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,AdBlock,🍃 AdBlock
-  - RULE-SET,AI,🤖 AI
-  - RULE-SET,Google,♊ Google
+  - RULE-SET,Google,🤖 GG
+  - RULE-SET,AI,🤖 GG
   - RULE-SET,Media,📺 Media
-  - RULE-SET,Microsoft,✨ Microsoft
+  - RULE-SET,Microsoft,🚀 Select
   - RULE-SET,ProxyGFW,🚀 Select
-  - RULE-SET,ProxyDNS,🎊 🇭🇰 HongKong
   - RULE-SET,Apple,🍎 Apple
   - RULE-SET,ChinaDomain,🎯 Direct
   - GEOIP,CN,🎯 Direct
