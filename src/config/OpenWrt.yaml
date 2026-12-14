@@ -65,7 +65,7 @@ proxy-groups:
     include-all: true
     filter: "(?i)(.*)"
     proxies: 
-      - "🌎 🇺🇸 USA"
+      #- "🌎 🇺🇸 USA"
       - "DIRECT"
 
   - name: 🤖 GG
@@ -74,7 +74,7 @@ proxy-groups:
     filter: "(?i)(美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"
     proxies: 
       - "🚀 Select"
-      - "🌎 🇺🇸 USA"
+      #- "🌎 🇺🇸 USA"
 
   - name: 📺 Media
     type: select
@@ -82,14 +82,14 @@ proxy-groups:
     filter: "(?i)(.*)"
     proxies: 
       - "🚀 Select"
-      - "🌎 🇺🇸 USA"
+      #- "🌎 🇺🇸 USA"
 
   - name: 🍎 Apple
     type: select
     proxies: 
       - "DIRECT"
       - "🚀 Select"
-      - "🌎 🇺🇸 USA"
+      #- "🌎 🇺🇸 USA"
 
   - name: 🎯 Direct
     type: select
@@ -104,14 +104,14 @@ proxy-groups:
       - "🚀 Select"
       - "DIRECT"
 
-  # --- 地区测速组 (原生正则过滤) ---
-  - name: 🌎 🇺🇸 USA
-    type: url-test
-    include-all: true
-    filter: "(?i)(美国|🇺🇸|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)"
-    url: "https://cp.cloudflare.com/generate_204"
-    interval: 500
-    tolerance: 50
+# --- 地区测速组 (原生正则过滤) ---
+#  - name: 🌎 🇺🇸 USA
+#    type: url-test
+#    include-all: true
+#    filter: "(?i)(美国|🇺🇸|美|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|US|United States)"
+#    url: "https://cp.cloudflare.com/generate_204"
+#    interval: 500
+#    tolerance: 50
 
 # 规则集与路由
 rule-providers:
