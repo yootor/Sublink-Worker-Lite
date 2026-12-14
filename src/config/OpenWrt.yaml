@@ -68,7 +68,7 @@ proxy-groups:
       - "🌎 🇺🇸 USA"
       - "DIRECT"
 
-    - name: 🤖 GG
+  - name: 🤖 GG
     type: select
     include-all: true
     filter: "(?i)(美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"

@@ -69,7 +69,7 @@ proxy-groups:
       - "🌎 🇺🇸 USA"
       - "DIRECT"
 
-    - name: ♊ Google
+  - name: ♊ Google
     type: select
     include-all: true
     filter: "(?i)(美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"
