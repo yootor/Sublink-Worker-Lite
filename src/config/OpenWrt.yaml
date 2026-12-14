@@ -60,7 +60,7 @@ sniffer:
 
 # 策略组 (利用 Mihomo 原生 filter 本地筛选，彻底避免后端转换遗漏)
 proxy-groups:
-  - name: 🛩️ Select
+  - name: 🚀 Select
     type: select
     include-all: true
     filter: "(?i)(.*)"
@@ -73,7 +73,7 @@ proxy-groups:
     include-all: true
     filter: "(?i)(美|US|🇺🇸|台|新北|彰化|Taiwan|🇨🇳|TW)"
     proxies: 
-      - "🛩️ Select"
+      - "🚀 Select"
       #- "🌎 🇺🇸 USA"
 
   - name: 📺 Media
@@ -81,27 +81,27 @@ proxy-groups:
     include-all: true # 自动包含所有节点供手动选择
     filter: "(?i)(.*)"
     proxies: 
-      - "🛩️ Select"
+      - "🚀 Select"
       #- "🌎 🇺🇸 USA"
 
   - name: 🍎 Apple
     type: select
     proxies: 
       - "DIRECT"
-      - "🛩️ Select"
+      - "🚀 Select"
       #- "🌎 🇺🇸 USA"
 
   - name: 🎯 Direct
     type: select
     proxies: 
       - "DIRECT"
-      - "🛩️ Select"
+      - "🚀 Select"
 
   - name: 🐳 Final
     type: select
     include-all: true
     proxies: 
-      - "🛩️ Select"
+      - "🚀 Select"
       - "DIRECT"
 
 # --- 地区测速组 (原生正则过滤) ---
@@ -174,12 +174,12 @@ rule-providers:
 
 rules:
   - RULE-SET,MyCN,🎯 Direct
-  - RULE-SET,MyProxy,🛩️ Select
+  - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,Google,🤖 GG
   - RULE-SET,AI,🤖 GG
   - RULE-SET,Media,📺 Media
-  - RULE-SET,Microsoft,🛩️ Select
-  - RULE-SET,ProxyGFW,🛩️ Select
+  - RULE-SET,Microsoft,🚀 Select
+  - RULE-SET,ProxyGFW,🚀 Select
   - RULE-SET,Apple,🍎 Apple
   - RULE-SET,ChinaDomain,🎯 Direct
   - GEOIP,CN,🎯 Direct
