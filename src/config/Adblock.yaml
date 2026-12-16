@@ -187,6 +187,7 @@ rules:
   - RULE-SET,MyCN,🎯 Direct
   - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,AdBlock,🍃 AdBlock
+  - AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,Google)),🍃 AdBlock
   - RULE-SET,Google,🤖 GG
   - RULE-SET,AI,🤖 GG
   - RULE-SET,Media,📺 Media

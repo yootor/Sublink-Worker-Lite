@@ -97,6 +97,12 @@ proxy-groups:
       - "DIRECT"
       - "🚀 Select"
 
+  - name: 🍃 AdBlock
+    type: select
+    proxies: 
+      - "REJECT"
+      - "DIRECT"
+
   - name: 🐳 Final
     type: select
     include-all: true
@@ -127,7 +133,12 @@ rule-providers:
     format: text
     url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Rules/MyProxy.list"
     interval: 604800
-
+#  AdBlock:
+#    type: http
+#    behavior: domain
+#    format: mrs
+#    url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Mrs/AdBlock.mrs"
+#    interval: 604800
   #国外AI和Cloudflare  
   AI:
     type: http
@@ -175,6 +186,7 @@ rule-providers:
 rules:
   - RULE-SET,MyCN,🎯 Direct
   - RULE-SET,MyProxy,🚀 Select
+  - AND,((NETWORK,UDP),(DST-PORT,443),(RULE-SET,Google)),🍃 AdBlock
   - RULE-SET,Google,🤖 GG
   - RULE-SET,AI,🤖 GG
   - RULE-SET,Media,📺 Media
