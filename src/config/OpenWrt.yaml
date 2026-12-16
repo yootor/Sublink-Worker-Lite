@@ -265,6 +265,7 @@ rules:
   # - RULE-SET,MyCN_IP,🎯 Direct,no-resolve
   - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,MyProxy_IP,🚀 Select,no-resolve
+  # Rule-SET在这里必须存在，不然会报错
   #- RULE-SET,AdBlock,🍃 AdBlock
   #- RULE-SET,AdBlock_IP,🍃 AdBlock,no-resolve
   # 屏蔽 Google QUIC (UDP 443)；排在 MyProxy 之后以优先放行 Google DNS
