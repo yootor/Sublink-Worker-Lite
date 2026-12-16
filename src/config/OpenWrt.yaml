@@ -265,8 +265,8 @@ rules:
   # - RULE-SET,MyCN_IP,🎯 Direct,no-resolve
   - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,MyProxy_IP,🚀 Select,no-resolve
-  - RULE-SET,AdBlock,🍃 AdBlock
-  - RULE-SET,AdBlock_IP,🍃 AdBlock,no-resolve
+  #- RULE-SET,AdBlock,🍃 AdBlock
+  #- RULE-SET,AdBlock_IP,🍃 AdBlock,no-resolve
   # 屏蔽 Google QUIC (UDP 443)；排在 MyProxy 之后以优先放行 Google DNS
   - RULE-SET,GoogleNoQUIC,🍃 AdBlock
   # 备选纯 MRS 逻辑写法（若不想拉取 GoogleNoQUIC.list，可注释上面一行并启用下面这行）：
