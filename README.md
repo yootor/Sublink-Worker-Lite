@@ -123,9 +123,7 @@ sudo caddy validate --config /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 ```
 
-### 5. Enable Automatic GitHub Updates (Choose One)
-
-#### Method A: GitHub Actions + Least-Privilege SSH (Recommended)
+### 5. Enable Automatic GitHub Updates (GitHub Actions + Least-Privilege SSH)
 1. On the VPS, generate a dedicated SSH key for `deploy` and restrict `sudo` to restarting `sublink` only:
    ```bash
    sudo -u deploy ssh-keygen -t ed25519 -f /home/deploy/.ssh/github_deploy -N ""
@@ -134,7 +132,7 @@ sudo systemctl reload caddy
    echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart sublink' | sudo tee /etc/sudoers.d/deploy-sublink
    sudo chmod 440 /etc/sudoers.d/deploy-sublink
    ```
-2. Add `GCP_HOST`, `GCP_USER` (`deploy`), and `GCP_SSH_KEY` (contents of `/home/deploy/.ssh/github_deploy`) in **Settings → Secrets and variables → Actions**.
+2. Add `GCP_HOST`, `GCP_USER` (`deploy`), and `GCP_SSH_KEY` (contents of `/home/deploy/.ssh/github_deploy`) in **Settings → Secrets and variables → Actions** (add them one by one, 3 times total).
 3. Create `.github/workflows/deploy.yml`:
    ```yaml
    name: Auto Deploy Sublink
@@ -159,9 +157,6 @@ sudo systemctl reload caddy
                npm install --omit=dev
                sudo /usr/bin/systemctl restart sublink
    ```
-
-#### Method B: Built-in GitHub Webhook (`/webhook`)
-If you prefer webhook-based updates, set `Environment=WEBHOOK_SECRET=<your-random-secret>` in `sublink.service`, then add a GitHub Webhook pointing to `https://url.example.com/webhook` (`application/json`, `push` event). Without `WEBHOOK_SECRET`, `/webhook` is disabled (`403`) by default.
 
 ---
 
