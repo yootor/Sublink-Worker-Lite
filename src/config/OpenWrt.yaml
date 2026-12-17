@@ -126,12 +126,12 @@ rule-providers:
     format: mrs
     url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Mrs/MyCN.mrs"
     interval: 604800
-  # MyCN_IP:
-  #   type: http
-  #   behavior: ipcidr
-  #   format: mrs
-  #   url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Mrs/MyCN_IP.mrs"
-  #   interval: 604800
+  MyCN_IP:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/yootor/ACL4SSR/master/Clash/Mrs/MyCN_IP.mrs"
+    interval: 604800
 
   MyProxy:
     type: http
