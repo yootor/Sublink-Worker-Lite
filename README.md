@@ -53,56 +53,130 @@ You can easily deploy this project using Cloudflare's native Git integration:
 
 ---
 
-## 🖥️ Option 2: VPS (Node.js + Nginx) Deployment
+## 🖥️ Option 2: VPS Native Deployment (Node.js 22 + systemd + Caddy)
 
-If certain upstream providers block Cloudflare Worker IPs, you can deploy the exact same codebase directly on a Linux VPS using `server.js`.
+If certain upstream providers block Cloudflare Worker IPs or you prefer lower latency on your own Linux VPS (e.g., Google Cloud Compute Engine), you can run the exact same codebase natively via `server.js` without Docker.
 
-### 1. Install Node.js (v22+) & PM2
+> **⚠️ Node.js Version Requirement**: `server.js` uses `module.registerHooks` to load `.yaml` templates natively, which requires **Node.js >= 22.15**.
+
+### 1. Install Node.js 22 LTS & Caddy
 ```bash
-sudo apt update && sudo apt install -y curl git nginx
-curl -fsSL [https://deb.nodesource.com/setup_current.x](https://deb.nodesource.com/setup_current.x) | sudo -E bash -
+sudo apt update && sudo apt install -y curl git debian-keyring debian-archive-keyring apt-transport-https
+
+# Install Node.js 22 LTS
+curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
-sudo npm install -g pm2
+node -v
+
+# Install Caddy (Automatic HTTPS)
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo apt update && sudo apt install -y caddy
 ```
 
-### 2. Clone Repository & Start Service
+### 2. Clone Repository & Install Production Dependencies
 ```bash
-cd /opt
-sudo git clone https://github.com/yootor/Sublink-Worker-Lite
-# 2. Enter the project directory and install dependencies
-cd /opt/sublink-worker-Lite
-sudo npm install --omit=dev
+sudo useradd -m -s /bin/bash deploy
+sudo mkdir -p /opt/apps && sudo chown -R deploy:deploy /opt/apps
 
-# Generate a random secret key for GitHub Webhook auto-updates
-openssl rand -hex 16
-
-# Start the server with PM2 (default port: 8787)
-PORT=25500 WEBHOOK_SECRET="your_generated_secret_key" pm2 start server.js --name "sublink" --update-env
-pm2 save && pm2 startup
+sudo -u deploy git clone https://github.com/yootor/Sublink-Worker-Lite.git /opt/apps/sublink
+sudo -u deploy bash -c 'cd /opt/apps/sublink && npm install --omit=dev'
 ```
 
-### 3. Enable Automatic GitHub Updates (Optional)
-Go to your GitHub repository Settings -> Webhooks -> Add webhook.
+### 3. Configure systemd Service
+```bash
+sudo tee /etc/systemd/system/sublink.service > /dev/null <<'EOF'
+[Unit]
+Description=Sublink-Worker-Lite (Node.js 22)
+After=network-online.target
+Wants=network-online.target
 
-Payload URL: https://your-domain.com/webhook
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/opt/apps/sublink
+Environment=HOST=127.0.0.1
+Environment=PORT=3002
+ExecStart=/usr/bin/node /opt/apps/sublink/server.js
+Restart=always
+RestartSec=3
 
-Content type: application/json
+[Install]
+WantedBy=multi-user.target
+EOF
 
-Secret: Enter the WEBHOOK_SECRET set in Step 2.
+sudo systemctl daemon-reload
+sudo systemctl enable --now sublink
+```
 
-Select Just the push event and save. Every git push will now automatically verify the HMAC-SHA256 signature, pull the latest changes, and reload the service.
+### 4. Configure Caddy Reverse Proxy
+Add to `/etc/caddy/Caddyfile`:
+```caddyfile
+url.example.com {
+	header X-Robots-Tag "noindex, nofollow"
+	reverse_proxy 127.0.0.1:3002
+}
+```
+Reload Caddy:
+```bash
+sudo caddy validate --config /etc/caddy/Caddyfile
+sudo systemctl reload caddy
+```
+
+### 5. Enable Automatic GitHub Updates (Choose One)
+
+#### Method A: GitHub Actions + Least-Privilege SSH (Recommended)
+1. On the VPS, generate a dedicated SSH key for `deploy` and restrict `sudo` to restarting `sublink` only:
+   ```bash
+   sudo -u deploy ssh-keygen -t ed25519 -f /home/deploy/.ssh/github_deploy -N ""
+   sudo -u deploy bash -c 'cat /home/deploy/.ssh/github_deploy.pub >> /home/deploy/.ssh/authorized_keys'
+   sudo -u deploy chmod 600 /home/deploy/.ssh/authorized_keys
+   echo 'deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart sublink' | sudo tee /etc/sudoers.d/deploy-sublink
+   sudo chmod 440 /etc/sudoers.d/deploy-sublink
+   ```
+2. Add `GCP_HOST`, `GCP_USER` (`deploy`), and `GCP_SSH_KEY` (contents of `/home/deploy/.ssh/github_deploy`) in **Settings → Secrets and variables → Actions**.
+3. Create `.github/workflows/deploy.yml`:
+   ```yaml
+   name: Auto Deploy Sublink
+   on:
+     push:
+       branches: ["main"]
+     workflow_dispatch:
+   jobs:
+     deploy:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: appleboy/ssh-action@v1.2.0
+           with:
+             host: ${{ secrets.GCP_HOST }}
+             username: ${{ secrets.GCP_USER }}
+             key: ${{ secrets.GCP_SSH_KEY }}
+             script: |
+               set -e
+               cd /opt/apps/sublink
+               git fetch origin
+               git reset --hard origin/main
+               npm install --omit=dev
+               sudo /usr/bin/systemctl restart sublink
+   ```
+
+#### Method B: Built-in GitHub Webhook (`/webhook`)
+If you prefer webhook-based updates, set `Environment=WEBHOOK_SECRET=<your-random-secret>` in `sublink.service`, then add a GitHub Webhook pointing to `https://url.example.com/webhook` (`application/json`, `push` event). Without `WEBHOOK_SECRET`, `/webhook` is disabled (`403`) by default.
+
+---
 
 ## 💻 Local Development & Debugging
-### 1. Install dependencies:
 
-```Bash
+### 1. Install dependencies
+```bash
 npm install
-Run locally in Node.js mode (server.js):
 ```
-### 2. Run locally in Node.js mode
-```Bash
+
+### 2. Run locally in Node.js mode (`server.js`)
+```bash
 npm start
 ```
+
 ### 3. Run locally in Cloudflare Worker mode
 ```bash
 npm run dev

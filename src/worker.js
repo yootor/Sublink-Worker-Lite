@@ -137,7 +137,8 @@ export default {
                 });
             }
 
-            return new Response(`转换失败: ${err.message}\n${err.stack || ''}`, {
+            console.error('[Sublink Worker Error]', err);
+            return new Response(`转换失败: ${err.message}`, {
                 status: 500,
                 headers: { 'Content-Type': 'text/plain; charset=utf-8' }
             });

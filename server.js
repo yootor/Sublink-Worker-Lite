@@ -52,9 +52,18 @@ const server = http.createServer(async (req, res) => {
                 return res.end('Webhook is disabled');
             }
 
-            // 读取请求体并验证 GitHub 加密签名
+            // 读取请求体并验证 GitHub 加密签名（限制最大 1MB 防止恶意大包）
+            const MAX_WEBHOOK_BYTES = 1024 * 1024;
             const chunks = [];
-            for await (const chunk of req) chunks.push(chunk);
+            let totalBytes = 0;
+            for await (const chunk of req) {
+                totalBytes += chunk.length;
+                if (totalBytes > MAX_WEBHOOK_BYTES) {
+                    res.statusCode = 413;
+                    return res.end('Payload Too Large');
+                }
+                chunks.push(chunk);
+            }
             const rawBody = Buffer.concat(chunks).toString('utf8');
             const signature = req.headers['x-hub-signature-256'];
 
