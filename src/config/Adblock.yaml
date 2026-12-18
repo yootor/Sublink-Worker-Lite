@@ -264,7 +264,7 @@ rule-providers:
 
 rules:
   - RULE-SET,MyCN,🎯 Direct
-  # - RULE-SET,MyCN_IP,🎯 Direct,no-resolve
+  - RULE-SET,MyCN_IP,🎯 Direct,no-resolve
   - RULE-SET,MyProxy,🚀 Select
   - RULE-SET,MyProxy_IP,🚀 Select,no-resolve
   - RULE-SET,AdBlock,🍃 AdBlock
